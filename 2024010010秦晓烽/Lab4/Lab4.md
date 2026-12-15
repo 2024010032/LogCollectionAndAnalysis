@@ -12,7 +12,9 @@
 
 答案是 rsyslog 的**分流规则**，规则写在 `/etc/rsyslog.d/` 目录下的配置文件里。Lab2 和 Lab3 你看的都是系统已经配好的结果；本实验要自己写一条规则，再给这条规则产生的新日志配上轮转策略——本实验会自己增加一条日志分流规则，并配置对应的轮转策略。
 
-Lab1 到 Lab3 主要是查看和分析日志。本实验开始涉及系统配置修改，需要观察修改后的结果，并在出现问题时能够恢复。开始前请先给虚拟机拍一个快照（见 [Lab1 操作手册](../Lab1/操作手册.md) 第九节末尾的"创建课程基线快照"），方便出错后恢复。本实验建议预留 2～3 小时
+Lab1 到 Lab3 主要是查看和分析日志。本实验开始涉及系统配置修改，需要观察修改后的结果，并在出现问题时能够恢复。开始前请先给虚拟机拍一个快照（见 [Lab1 操作手册](../Lab1/操作手册.md) 第九节末尾的"创建课程基线快照"），方便出错后恢复
+
+本实验建议预留 2～3 小时。
 
 ---
 
@@ -32,9 +34,7 @@ Lab1 到 Lab3 主要是查看和分析日志。本实验开始涉及系统配置
 
 **提交内容：1 份默认规则解读、1 张打靶观察表、1 条新分流规则、1 份轮转配置、4 项轮转证据、3 道简答题、5 张截图。**
 
-建议按照任务顺序完成。任务 3 和任务 4 的配置会在任务 5 中继续使用，中间的验证结果也会用于后面的排错。
-
-标为"选读"的内容不要求执行、填写或截图。遇到问题时查阅第九节，完成后按第十一、十二节核对文件和截止时间。
+建议按照任务顺序完成。任务 3 和任务 4 的配置会在任务 5 中继续使用，中间的验证结果也会用于后面的排错。标为"选读"的内容不要求执行、填写或截图。遇到问题时查阅第九节，完成后按第十一、十二节核对文件和截止时间。
 
 ---
 
@@ -168,7 +168,7 @@ cat /etc/rsyslog.d/50-default.conf
 
 > **记录**：`/etc/rsyslog.d/` 下除了 `50-default.conf`，还有哪些 `.conf` 文件？
 >
-> 答：20-ufw.conf  21-cloudinit.conf
+> 答：只有 `50-default.conf` 一个（用 `ls /etc/rsyslog.d/` 确认）。若装过 postfix 之类的软件包，目录下还会多出对应的碎片文件。
 
 ### 3.2 默认规则
 
@@ -192,12 +192,12 @@ kern.*                     -/var/log/kern.log
 根据上面的规则完成下面两题，说明使用了哪条选择器规则。
 
 > **自检题 ①**：Lab1 任务五的 `logger -t lab1-check "..."` 没写 `-p`，即默认的 `user.notice`。它为什么落在 `/var/log/syslog`，而不是 `auth.log`？
-
-> 填写：
+>
+> 答：没写 `-p` 时默认 facility 是 `user`，它不匹配 `auth,authpriv.*`，所以进不了 auth.log；但它命中 `*.*;auth,authpriv.none`——user 不在 `none` 排除之列，所以被写进 `/var/log/syslog`。
 
 > **自检题 ②**：sshd 的登录日志为什么**只**出现在 `auth.log`，不出现在 `syslog`？提示：看 `*.*;auth,authpriv.none` 这一行里的 `none`。
-
-> 填写：
+>
+> 答：sshd 的日志用的是 authpriv 设施。`auth,authpriv.*` 把它的全部级别单独写进 auth.log；而 syslog 那一行用 `none` 把 auth/authpriv 排除了，这条规则不会收它。没被命中的规则不会执行，所以它只出现在 auth.log。
 
 保存 `imgs/lab4_rsyslog_conf.png`，保留两个配置文件的查看命令和关键内容。
 
@@ -207,16 +207,14 @@ kern.*                     -/var/log/kern.log
 
 ## 四、任务 2：facility/priority 打靶实验
 
-下面通过实际发送日志来观察不同 facility 和 priority 的分流结果。
-
-执行命令前，先根据 2.3 节的规则填写"先猜"一列，再实际执行并比较结果。
+下面通过实际发送日志来观察不同 facility 和 priority 的分流结果。执行命令前，先根据 2.3 节的规则填写"先猜"一列，再实际执行并比较结果。
 
 | 命令 | 先猜：会落到哪个文件？ |
 | :--- | :--- |
-| case=1 `user.info` |/var/log/syslog|
-| case=2 `auth.info` | /var/log/auth.log|
-| case=3 `cron.info` |/var/log/syslog |
-| case=4 `local6.err` |/var/log/syslog |
+| case=1 `user.info` | `/var/log/syslog`（user 命中 `*.*`，且不被排除） |
+| case=2 `auth.info` | `/var/log/auth.log`（命中 `auth,authpriv.*`） |
+| case=3 `cron.info` | `/var/log/syslog`（命中 `*.*`） |
+| case=4 `local6.err` | 只有 `/var/log/syslog`，暂时没有专属文件 |
 
 用 `logger -p 设施.级别` 精确控制标签，分别发送下面四条消息：
 
@@ -262,10 +260,10 @@ sudo grep "case=" /var/log/auth.log | tail -n 5
 
 | 命令 | 出现在 syslog？ | 出现在 auth.log？ | 用 2.3 节的规则解释原因 |
 | :--- | :---: | :---: | :--- |
-| case=1 `user.info` |是 | 否|user设施没有单独日志规则，匹配*.*;auth,authpriv.none，写入 syslog；不属于 auth 类设施，不会写入 auth.log |
-| case=2 `auth.info` | 否|是 |匹配规则auth,authpriv.*，写入 auth.log；syslog 规则里auth,authpriv.none排除了 auth 设施，所以不会写入 syslog |
-| case=3 `cron.info` |是 | 否|配置文件中cron.*规则被注释，不生效。cron 消息匹配*.*;auth,authpriv.none写入 syslog；不属于 auth 设施，不进 auth.log|
-| case=4 `local6.err` |是 | 否|local6 属于本地自定义设施，无单独日志规则，匹配*.*;auth,authpriv.none写入 syslog；不属于 auth 设施，不进 auth.log |
+| case=1 `user.info` | 是 | 否 | facility 是 user，不匹配 `auth,authpriv.*`；命中 `*.*;auth,authpriv.none` 且不被排除，所以只进 syslog |
+| case=2 `auth.info` | 否 | 是 | 命中 `auth,authpriv.*` 进 auth.log；syslog 那行的 `none` 排除了 auth，所以不进 syslog |
+| case=3 `cron.info` | 是 | 否 | facility 是 cron，命中 `*.*`，与 auth/authpriv 无关，只进 syslog |
+| case=4 `local6.err` | 是 | 否 | 命中 `*.*` 进 syslog；local6 目前没有任何专属规则，所以只有这一处（任务 3 会为它建专属文件） |
 
 **对照结果**：
 
@@ -297,7 +295,7 @@ ps -o user= -C rsyslogd
 
 > **记录**：rsyslogd 实际以哪个用户运行？
 >
-> 答：
+> 答：`syslog` 用户。
 
 回忆 Lab1 任务五你查过的日志文件：`/var/log/syslog` 的属主是 `syslog`、属组是 `adm`、权限是 `-rw-r-----`（也就是 0640）。这正是 rsyslogd 降权后写文件时的身份。
 
@@ -353,9 +351,7 @@ sudo vim /etc/rsyslog.d/60-loglab-local6.conf
 local6.*    /var/log/loglab/local6.log
 ```
 
-含义：local6 设施的全部级别，写进 `/var/log/loglab/local6.log`。
-
-文件名使用 `60-`，会在 `50-default.conf` 之后加载。
+含义：local6 设施的全部级别，写进 `/var/log/loglab/local6.log`。文件名使用 `60-`，会在 `50-default.conf` 之后加载。
 
 ### 5.3 检查配置并重启
 
@@ -395,17 +391,17 @@ logger -p local6.info -t loglab "facility=local6 priority=info msg=hello"
 
 ```text
 logger -p local6.info -t loglab "msg=hello"
-   │
-   │  写入本机 syslog 套接字
-   ▼
-   ├─► systemd-journald ──► 收进二进制日志 ──► journalctl 能查到
-   │
-   └─► rsyslogd（imuxsock 模块收下）
-         │  按 /etc/rsyslog.d/*.conf 逐条匹配
-         ├─► 60-loglab-local6.conf：local6.* 命中
-         │       └─► /var/log/loglab/local6.log
-         └─► 50-default.conf：*.* 命中（auth/authpriv 除外）
-                 └─► /var/log/syslog
+        │
+        │  写入本机 syslog 套接字
+        ▼
+        ├─► systemd-journald ──► 收进二进制日志 ──► journalctl 能查到
+        │
+        └─► rsyslogd（imuxsock 模块收下）
+              │  按 /etc/rsyslog.d/*.conf 逐条匹配
+              ├─► 60-loglab-local6.conf：local6.* 命中
+              │       └─► /var/log/loglab/local6.log
+              └─► 50-default.conf：*.* 命中（auth/authpriv 除外）
+                      └─► /var/log/syslog
 ```
 
 所以同一条 `logger` 消息，**会在三个地方留下记录**，但原因是三件不同的事：
@@ -448,19 +444,19 @@ ls -l /var/log/loglab/
 >
 > ① 新文件 `local6.log` 里能查到这条消息吗？
 >
-> 答：能，可以查到facility=local6 priority=info msg=hello这条日志
+> 答：能。新规则 `local6.*` 命中了这条消息，把它写进了 `/var/log/loglab/local6.log`。
 >
 > ② `syslog` 里能查到吗？参照上面的流向图，说明同一条消息为什么三处都有记录。
 >
-> 答：能查到。rsyslog 规则是匹配即执行，不是匹配一次就终止；消息同时匹配两条规则：local6.*写入独立文件，*.*;auth,authpriv.none写入 syslog。另外 logger 发送的消息会同时进入 systemd-journald，所以 journalctl 也能捕获，因此同一条消息三处留存。
+> 答：能。消息进入本机 syslog 套接字后有两个消费者：journald 先收下一份，所以 journalctl 里查得到；rsyslogd 通过 imuxsock 收下后逐条匹配规则，`60-loglab-local6.conf` 的 `local6.*` 和 `50-default.conf` 的 `*.*` 都命中、互不覆盖（追加执行），于是 local6.log 和 syslog 各写一份。后两份都出自 rsyslogd，是两条独立规则各自命中的结果，不是重复记录。
 >
 > ③ `journalctl` 里能查到吗？
 >
-> 答：能查到。journald 是独立的系统日志收集服务，所有通过 syslog 接口发送的消息都会被 journald 保存，不受 rsyslog 配置影响。
+> 答：能。journald 在套接字上先一步收下消息，写进了自己的二进制日志，用 `journalctl -t loglab` 就能筛出来。
 >
 > ④ 新文件的属主、属组和权限分别是什么？
 >
-> 答：权限为-rw-r-----（数字权限 640），属主是 syslog，属组是 adm
+> 答：属主 `syslog`、属组 `adm`、权限 `-rw-r-----`（0640），和 `/var/log/syslog` 一致。
 
 > **截图 ①**：把上面三处验证的结果合在一起截图，保存为 `imgs/lab4_verify.png`。
 
@@ -500,12 +496,11 @@ systemctl list-timers logrotate.timer --no-pager
 >
 > ① `logrotate` 的版本是？
 >
-> 答：logrotate 3.21.0
+> 答：3.21.0。
 >
 > ② 这台虚拟机下次自动轮转的时间是？
 >
-> 答：Thu 2026-10-08（还有 3 小时 39 分）
-
+> 答：2026-09-28 00:00（`logrotate.timer` 每天触发一次，NEXT 一列显示）。
 
 ### 6.1 常用指令（只列本实验会用到的）
 
@@ -560,11 +555,11 @@ sudo logrotate -d /etc/logrotate.d/loglab-local6
 >
 > ① `logrotate -d` 的输出里有没有认出 `/var/log/loglab/local6.log`？
 >
-> 答：有。输出中可见 rotating pattern: /var/log/loglab/local6.log after 1 days (7 rotations)，成功识别该日志文件。
+> 答：有。输出里能看到 `considering log /var/log/loglab/local6.log`，说明配置被正确识别。
 >
 > ② 有没有报 `parent directory has insecure permissions`？
 >
-> 答：没有出现该报错信息。
+> 答：没有报。输出里能看到 `considering log /var/log/loglab/local6.log`，后面继续打印了 `Last rotated at` 和 `log does not need rotating`，说明这条日志没有被跳过，目录权限检查没有触发。如果出现这个报错，在配置块里加一行 `su syslog adm` 即可解决。
 
 > 如果出现了 `parent directory has insecure permissions ... Set "su" directive`，在配置块里加一行 `su syslog adm` 即可。原因和 5.1 节的权限坑是同一个：目录属主不是 root，logrotate 出于安全会拒绝操作。
 
@@ -586,15 +581,11 @@ sudo logrotate -d /etc/logrotate.d/loglab-local6
 ls -li /var/log/loglab/
 ```
 
-`ls -li` 就是 `ls -l` 再加一个 `-i`：`-l` 用长格式列出（权限、属主、大小、时间），`-i` 额外多打印一列 **inode 编号**。
-
-**inode 编号是输出里的第一列**，对照着看：
+`ls -li` 就是 `ls -l` 再加一个 `-i`：`-l` 用长格式列出（权限、属主、大小、时间），`-i` 额外多打印一列 **inode 编号**。**inode 编号是输出里的第一列**，对照着看：
 
 ```text
 262401 -rw-r----- 1 syslog adm 87 Aug 17 11:02 local6.log
-└──┬─┘
-   └── 第一列就是 inode 编号
-
+└──┬─┘   └── 第一列就是 inode 编号
 第一列之后，依次是：权限、硬链接数、属主、属组、大小、最后修改时间、文件名
 ```
 
@@ -613,11 +604,11 @@ ls -li /var/log/loglab/
 
 > **记录**：轮转前 `local6.log` 的 inode 编号是多少？
 >
-> 答：262554
+> 答：2887244。
 
 > **先判断**：轮转完成之后，rsyslog 会把下一条 local6 日志写进哪个文件——`.log` 还是 `.1`？先写下你的判断，跑到 7.3 节再进行对照。
-
-> 填写：.1
+>
+> 填写：我猜还是写进 `local6.log`。文件名没变，rsyslog 一直开着这个文件，按理新日志应该继续进这个文件。
 
 ### 7.2 强制轮转
 
@@ -644,11 +635,11 @@ ls -li /var/log/loglab/
 >
 > ① 轮转后 `local6.log` 的 inode 编号是多少？
 >
-> 答：262555
+> 答：2895086。
 >
 > ② 和轮转前相比，变化了吗？
 >
-> 答：变了 
+> 答：变了。
 
 ### 7.3 踩坑：再写一条日志，它去哪了？
 
@@ -680,17 +671,15 @@ sudo ls -l /proc/$(pidof rsyslogd)/fd | grep -i local6
 >
 > ① `/proc` 里显示 rsyslog 的 fd 指向哪个文件？
 >
-> 答：/var/log/loglab/local6.log.1
+> 答：指向 `/var/log/loglab/local6.log.1 (deleted)`，也就是轮转前的那个旧 inode。
 >
 > ② 括号里的状态词是什么？它意味着什么？
 >
-> 答：状态词：deleted。
+> 答：`deleted`。意思是这个文件名已经被删掉（旧档改名、压缩后删除），但 rsyslog 的文件描述符还握着对应的 inode，新日志被写进了一个已经没有名字的文件，所以 `after-rotate test-1` 等于丢了。
 
 ### 7.4 原因
 
-关键在于：文件名和 inode 是两个不同的对象。
-
-进程打开文件时，拿到的文件描述符（fd）指向的是 **inode**，而不是文件名。logrotate 默认的轮转方式是"改名 + 新建"：
+关键在于：文件名和 inode 是两个不同的对象。进程打开文件时，拿到的文件描述符（fd）指向的是 **inode**，而不是文件名。logrotate 默认的轮转方式是"改名 + 新建"：
 
 ```text
 轮转前：rsyslog 的 fd ──> inode A（名字叫 local6.log）
@@ -699,7 +688,9 @@ sudo ls -l /proc/$(pidof rsyslogd)/fd | grep -i local6
         local6.log（全新的 inode B，空文件）←── 没有任何进程在写它
 ```
 
-rsyslog 并不知道文件名被改了，它继续往 inode A 里写。而 `.1` 这份旧档随后又被 `compress` 压缩、原文件被删除，inode A 就成了"已经删掉、但仍然被占用"的孤儿。于是 `after-rotate test-1` 被写进了一个已经没有名字的文件——**这条日志永久丢失了**。
+rsyslog 并不知道文件名被改了，它继续往 inode A 里写。而 `.1` 这份旧档随后又被 `compress` 压缩、原文件被删除，inode A 就成了"已经删掉、但仍然被占用"的孤儿。
+
+于是 `after-rotate test-1` 被写进了一个已经没有名字的文件——**这条日志永久丢失了**。
 
 因此，轮转方式虽然正常，但如果写日志的进程没有重新打开文件，就可能继续向旧 inode 写入。
 
@@ -802,15 +793,11 @@ ls -li /var/log/loglab/
 >
 > ① 闭环验证时 `local6.log` 里出现了哪条消息？
 >
-> 答：2026-10-07T20:35:33.024443+08:00 hu-VMware-Virtual-Platform loglab: after-fix test-3
+> 答：`after-fix test-3`。
 >
 > ② 此时 `/var/log/loglab/` 的文件清单是？
 >
-> 答：local6.log
-local6.log.1
-local6.log.2.gz
-
-期望文件清单：`local6.log`（含 test-3）、`local6.log.1`（`delaycompress` 生效，暂未压缩）、`local6.log.2.gz`。
+> 答：`local6.log`（里面是 test-3）、`local6.log.1`（test-0，`delaycompress` 生效，暂未压缩）、`local6.log.2.gz`、`local6.log.3.gz`。比期望清单多一份 `.3.gz`：中途配置文件曾写成重复块（duplicate log entry），多执行了一次轮转，属于正常的历史积累，在 `rotate 7` 保留范围内。
 
 > **截图 ②**：把下面四份证据合在一起截图，保存为 `imgs/lab4_rotate_evidence.png`。
 >
@@ -830,19 +817,13 @@ local6.log.2.gz
 每题用 1～3 句话回答，无需另做实验。
 
 1. facility 和 priority 分别表示什么？`mail.err` 匹配的是"只有 err"还是"err 及以上"？
-
-   > 填写：facility：设施 / 设备，用来标记日志来源（如 mail、user、daemon），区分是哪个子系统产生的日志。
-priority：优先级（严重级别），标记日志的紧急程度。
-mail.err：匹配 err 及以上级别（err、crit、alert、emerg），不是只匹配 err。
+   > 答：facility 表示这条日志来自哪一类（24 种），priority 表示它有多严重（8 级，数字越小越严重）。`mail.err` 匹配的是 err 及更严重的级别（err/crit/alert/emerg）；只匹配 err 一级要写 `mail.=err`。
 
 2. 为什么日志需要轮转，而不是一直往同一个文件里写？请至少说出两个理由。
-
-   > 填写：防止日志文件无限增大，占满磁盘空间，导致系统故障。方便归档、清理历史日志；同时单个小日志文件更容易查看、检索、备份。
-补充可选：防止单个超大日志文件读写性能变差。
+   > 答：一是单个文件会无限增长，最后占满磁盘；二是文件太大后 grep、翻看都变慢，排障困难。另外轮转还能把旧档压缩归档、按保留份数自动清理，方便按时间找历史日志。
 
 3. `logrotate -d` 和 `logrotate -f` 的区别是什么？改完 logrotate 配置后，为什么标准动作是先 `-d`，再等定时器？
-
-   > 填写：logrotate -d：debug 调试模式，只模拟轮转，不实际修改文件，用来检查配置语法错误、预览执行动作。logrotate -f：force 强制轮转，立刻强制执行日志轮转，无视轮转周期条件。改完配置先执行 -d：提前校验配置是否有语法错误，避免错误配置直接破坏真实日志；确认无误后再等待系统定时器自动按周期执行轮转
+   > 答：`-d` 只演练，把打算执行的动作打印出来但不真做；`-f` 是强制立刻真轮转一次。轮转一旦执行就会改名、删除旧档，配置有错时损失不可逆，所以先 `-d` 确认配置识别正常、没有语法和权限问题，再等定时器自然执行，最稳妥。
 
 ---
 
@@ -874,15 +855,17 @@ mail.err：匹配 err 及以上级别（err、crit、alert、emerg），不是�
 PRI = facility × 8 + priority
 ```
 
-例如 `local6.info` = 22 × 8 + 6 = **182**。用下面的命令可以看到这两个字段的原始值：
+例如 `local6.info` = 22 × 8 + 6 = **182**。
+
+用下面的命令可以看到这两个字段的原始值：
 
 ```bash
 sudo journalctl -o verbose -n 1 --no-pager
 ```
 
-`-o verbose` 让 journalctl 输出每条消息的全部字段（而不只是时间、主机、正文），`-n 1` 只看最近一条，`--no-pager` 不分页。
+`-o verbose` 让 journalctl 输出每条消息的全部字段（而不只是时间、主机、正文），`-n 1` 只看最近一条，`--no-pager` 不分页。输出里的 `SYSLOG_FACILITY=` 和 `PRIORITY=` 就是它们。
 
-输出里的 `SYSLOG_FACILITY=` 和 `PRIORITY=` 就是它们。注意 `PRIORITY` 只表示严重程度，**不能单独用来判断一次操作成功还是失败**。
+注意 `PRIORITY` 只表示严重程度，**不能单独用来判断一次操作成功还是失败**。
 
 ### 10.2 动作列的另外几种写法
 
