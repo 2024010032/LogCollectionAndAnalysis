@@ -1,5 +1,7 @@
 # Lab2：Linux 日志认识与查询
 
+> **环境说明**：因本人虚拟机暂时不可用，经任课老师同意，本次 Lab2 在同学马思雅（学号 2024010013）的 Ubuntu 虚拟机上完成，命令输出与截图中的用户名为 `msy`、主机名为 `msy-VMware-Virtual-Platform`、SSH 来源地址为 `192.168.240.1`；涉及学号姓名的自定义日志均按本人信息（2023005248 马思雯）写入。
+
 本实验承接 [Lab1 操作手册](../Lab1/操作手册.md) 和 [Lab1 验收作业](../Lab1/Lab1.md)。开始前应已完成 VMware、Ubuntu、网络、虚拟硬件、VMware Tools、SSH 和 rsyslog 的安装与验收。
 
 ---
@@ -154,7 +156,7 @@ timedatectl
 
 查看本地时间、时区和时间同步状态。日期与时间应正确，时区应为 `Asia/Shanghai`；时间错误会影响后面的日志筛选。
 
-> 记录：Ubuntu 的日期和时间为 2026-09-10 13:11:50；时区为 Asia/Shanghai；时间同步状态为 yes。
+> 记录：Ubuntu 的日期和时间为 2026-12-15 22:56:05（CST）；时区为 Asia/Shanghai（CST，+0800）；时间同步状态为 yes（System clock synchronized: yes，NTP service: active）。
 
 **检查 syslog 文件**
 
@@ -217,7 +219,8 @@ whoami
 ```
 
 `whoami` 显示当前登录用户名。例如输出 `student`，后面 SSH 命令中 `@` 左边就填写 `student`。
-> 记录：Ubuntu 用户名为 msy。
+
+> 记录：Ubuntu 用户名为 msy（借用虚拟机环境，见文首说明）。
 
 **第 2 条：查看 Ubuntu 虚拟机 IP**
 
@@ -227,7 +230,7 @@ hostname -I
 
 这里的 `-I` 是大写字母 `I`，不是小写 `i`，也不是数字 `1`。输出可能包含多个地址，应选择与 VMware NAT 网段对应的私有 IPv4 地址，例如 `192.168.80.128`，不要填写 `127.0.0.1`。把这个地址记下来，后面填写在 SSH 命令的 `@` 右边。
 
-> 记录：本次 SSH 连接使用的 Ubuntu 虚拟机 IP 为 192.168.136.128。
+> 记录：本次 SSH 连接使用的 Ubuntu 虚拟机 IP 为 192.168.240.128。
 
 **第 3 条：确认 SSH 服务正在运行**
 
@@ -249,7 +252,7 @@ ss -lnt | grep ':22 '
 
 期望看到包含 `LISTEN` 和 `:22` 的记录，例如本地地址为 `0.0.0.0:22` 或 `[::]:22`。如果没有输出，说明这条查询没有找到 22 端口监听记录，应先排查 SSH 服务再连接。
 
-> 记录：22 端口是否正在监听？是；输出中的本地地址和端口为 0.0.0.0:22,[::]:22。
+> 记录：22 端口是否正在监听？是；输出中的本地地址和端口为 0.0.0.0:22 和 [::]:22（LISTEN）。
 
 #### 在 Windows 中连接并确认登录成功
 
@@ -355,17 +358,17 @@ sudo ls -ld /var/log/journal /run/log/journal
 
 `ls -d` 列出目录本身。保留实际存在的路径；某个路径提示 `No such file or directory` 时，表示该目录不存在。目录中是否有可读 journal 记录，会在 3.5 节继续确认。
 
-> 记录：`/var/log/journal/` 的检查结果为 drwxr-sr-x 2 root systemd-journal；`/run/log/journal/` 的检查结果为 drwxr-xr-x 2 root systemd-journal。
+> 记录：`/var/log/journal/` 的检查结果为 存在，权限 `drwxr-sr-x+`，属主 root、属组 systemd-journal（3 个链接）；`/run/log/journal/` 的检查结果为 存在，权限 `drwxr-sr-x+`，属主 root、属组 systemd-journal（2 个链接）。
 
 **在此填写日志盘点表**：根据刚才的目录和类型检查，登记 **5 个真实存在的日志文件或目录** 即可。不存在的路径不计入这 5 项；命令名也不能当作文件路径。可从 3.1 节查阅用途和读取工具，也可选用其他真实日志。
 
 | 实际路径 | 主要用途 | 文本、二进制还是目录 | 使用什么命令读取 |
 | :--- | :--- | :--- | :--- |
-|/var/log/syslog |系统全局日志 |文本|tail |
-|/var/log/auth.log |登录、SSH认证日志|文本 |  cat|
-|/var/log/dmesg|内核硬件日志 |文本 |dmesg / dmesg|
-|/var/log/btmp |失败登录记录 |二进制 |lastb |
-|/var/log/journal/ |systemd持久化日志 |目录 |journalctl|
+| `/var/log/syslog` | 系统与服务的综合 syslog 消息 | 文本 | `sudo tail`、`sudo grep` |
+| `/var/log/auth.log` | SSH、sudo、登录认证与授权事件 | 文本 | `sudo tail`、`sudo grep` |
+| `/var/log/kern.log` | 内核、驱动、硬件和 OOM 等消息 | 文本 | `sudo tail`、`sudo grep`；也可用 `journalctl -k` |
+| `/var/log/wtmp` | 登录成功、注销和重启历史 | 二进制 | `last` |
+| `/var/log/journal/` | systemd journal 数据 | 二进制日志目录 | `journalctl` |
 
 **先读取文本日志**
 
@@ -412,7 +415,7 @@ sudo journalctl -n 30 --no-pager
 
 `-n 30` 只显示最新的 30 条记录。默认按时间从旧到新排列，可以看到不同程序或服务的消息；这里只需任选一条阅读，不用逐条分析。
 
-> 记录：选取的一条日志来自哪个程序或服务？sudo；记录了什么事件？用户msy使用sudo打开root会话。
+> 记录：选取的一条日志来自哪个程序或服务？`sudo`（`sudo[13970]` 与 `pam_unix(sudo:session)`）；记录了什么事件？msy 通过 sudo 执行 `/usr/bin/journalctl -n 30 --no-pager`，pam_unix 为 msy 打开了 root 会话。
 
 **查询二：指定时间范围**
 
@@ -430,7 +433,7 @@ sudo journalctl --since "2026-09-09 08:00:00" --until "2026-09-09 12:00:00" --no
 
 `--since` 指定起点，`--until` 指定终点，日期时间中的空格要保留在引号内。例如本次操作发生在 09:20，可以查询当天 09:00 至 09:30。若无结果，先核对时间范围和时区。
 
-> 记录：实际查询起点为  2026-09-09 08:00:00；终点为 2026-09-09 12:00:00；观察到的事件或无记录情况为 No entries。
+> 记录：实际查询起点为 2026-12-15 22:50:00；终点为 2026-12-15 23:10:00；观察到的事件或无记录情况为 共查到 1024 行记录，例如 22:50:00 systemd 启动并完成 `sysstat-collect.service`（system activity accounting tool），22:50:02 `loki` 记录了上传 tsdb 表的日志。
 
 **查询三：按严重程度筛选**
 
@@ -442,7 +445,7 @@ sudo journalctl -p warning -b --no-pager
 
 日志级别从严重到轻微依次为 `emerg`、`alert`、`crit`、`err`、`warning`、`notice`、`info`、`debug`。
 
-> 记录：是否查到匹配日志？是；其中一条的内容或无记录提示为 kernel: [Firmware Bug]: TSC doesn't count with PO frequency!。
+> 记录：是否查到匹配日志？是（共 437 行）；其中一条的内容或无记录提示为 `12月 03 09:12:38 msy-VMware-Virtual-Platform kernel: [Firmware Bug]: TSC doesn't count with P0 frequency!`。
 
 保存 `imgs/lab2_journal_queries.png`，只需覆盖以上 **3 类查询**的命令和关键输出。可合理拼图，长输出保留代表性记录，无匹配记录时保留真实提示。
 
@@ -521,7 +524,7 @@ sudo journalctl -k -b -n 30 --no-pager
 
 **简答题：** 为什么不能直接用 `cat` 读取 `/var/log/wtmp` 和 `/var/log/btmp`？应分别使用什么命令？用一至三句话回答，无需额外执行登录历史工具。
 
-> 填写：/var/log/wtmp和/var/log/btmp是二进制日志文件，cat 只能读取文本文件，直接查看会出现乱码。查看 wtmp 使用last命令，查看 btmp 使用lastb命令。
+> 填写：`/var/log/wtmp` 和 `/var/log/btmp` 是二进制登录数据库（`file` 显示为 data 或 empty），`cat` 按文本输出会出现乱码，无法正常阅读。查看 `wtmp` 应使用 `last` 命令，查看 `btmp` 应使用 `sudo lastb` 命令。
 
 **完成要求：** 环境与登录结果已填写；盘点表有 5 个真实路径；三类查询各有一句观察；本题已回答。完成后按第六节核对文件，单独提交 Lab2 的 PR。
 
