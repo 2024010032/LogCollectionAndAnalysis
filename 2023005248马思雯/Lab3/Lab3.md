@@ -1,5 +1,7 @@
 # Lab3：Linux 日志事件分析与对照
 
+> **环境说明**：因本人虚拟机暂时不可用，经任课老师同意，本次 Lab3 在同学马思雅（学号 2024010013）的 Ubuntu 虚拟机上完成，命令输出与截图中的用户名为 `msy`、主机名为 `msy-VMware-Virtual-Platform`、SSH 来源地址为 `192.168.240.1`；自定义日志按本人学号姓名（2023005248 马思雯）写入。
+
 本实验承接 [Lab2：Linux 日志认识与查询](../Lab2/Lab2.md)，继续使用同一台 Ubuntu 虚拟机。开始前应能通过 SSH 登录 Ubuntu，并能读取 journal、`/var/log/syslog` 和 `/var/log/auth.log`。
 
 本次重点是根据原始记录解释事件，并观察同一条自定义消息在 journal 与文本日志中的保存情况。Lab3 单独填写报告、单独提交 PR。
@@ -84,7 +86,7 @@ Sep  8 10:11:04 ubuntu sshd[1204]: Failed password for student from 192.168.80.1
 whoami
 ```
 
-> 记录：本次使用的 Ubuntu 用户名为 ___msy___。
+> 记录：本次使用的 Ubuntu 用户名为 msy（借用虚拟机环境，见文首说明）。
 
 再查看当前 IP：
 
@@ -92,7 +94,7 @@ whoami
 hostname -I
 ```
 
-> 记录：本次 SSH 连接的 Ubuntu 目标 IP 为 ___192.168.136.128___。
+> 记录：本次 SSH 连接的 Ubuntu 目标 IP 为 192.168.240.128。
 
 再确认本机主机名，第二节 4W1R 中的 Where 就填这个值：
 
@@ -100,7 +102,7 @@ hostname -I
 hostname
 ```
 
-> 记录：本机主机名为 ___msy-VMware-Virtual-Platform___（即 4W1R 中 Where 的取值）。
+> 记录：本机主机名为 msy-VMware-Virtual-Platform（即 4W1R 中 Where 的取值）。
 
 然后在 Windows 中**重新打开一个 Git Bash 窗口**，将下面的用户名和 IP 换成刚才的真实值：
 
@@ -149,8 +151,8 @@ Windows / Git Bash                          Ubuntu 虚拟机
 
 | 认证事件 | 日志时间 | 尝试登录的账号 | 来源 IP | 结果关键词 | 日志来源 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 成功认证 |9月17日08：53：57 |msy |192.168.136.1 |Accepted password |	/var/log/auth.log	|
-| 失败认证 |9月17日08：51：41 |student |192.168.136.1 |Failed password/user unknown |	/var/log/auth.log	 |
+| 成功认证 | 2026-12-15 22:57:18 | msy | 192.168.240.1 | Accepted password | `journalctl -u ssh` 与 `/var/log/auth.log` |
+| 失败认证 | 2026-12-15 22:57:16 | msy | 192.168.240.1 | Failed password | `journalctl -u ssh` 与 `/var/log/auth.log` |
 
 保存 `imgs/lab3_ssh_auth.png`，保留 journal 与 `auth.log` 的查询命令及本人成功、失败记录。两处输出**合起来**能辨认本人一次成功认证和一次失败认证即可，不要求每一处都同时出现两条记录。
 
@@ -197,10 +199,10 @@ sudo grep "student_id=你的学号" /var/log/syslog | tail -n 5
 
 | 项目 | 你的记录 |
 | :--- | :--- |
-| journal 中是否查到 |可以查到，lab3_read标签，日志内容：student_id=2024010013 name=msy action=write_test result=success |
-| `/var/log/syslog` 中是否查到 |可以查到，包含完全一样的日志正文	 |
-| 两处记录有哪些共同字段或正文 |lab3_read、student_id=2024010013、name=msy、action=write_test、result=success，日志消息主体内容完全一致 |
-| 两处输出的主要区别 |	journalctl输出自带进程PID、系统时间、服务元信息；syslog文件输出格式更简洁，只保留基础时间、标签与日志文本，没有进程PID等额外系统字段	 |
+| journal 中是否查到 | 是。`journalctl -t lab3_read` 查到一条：`student_id=2023005248 name=马思雯 action=write_test result=success`。 |
+| `/var/log/syslog` 中是否查到 | 是。`grep "student_id=2023005248" /var/log/syslog` 查到同一正文的一行。 |
+| 两处记录有哪些共同字段或正文 | 主机名 `msy-VMware-Virtual-Platform`、标签 `lab3_read`、时间 22:57:22，以及完全相同的正文 `student_id=2023005248 name=马思雯 action=write_test result=success`。 |
+| 两处输出的主要区别 | journal 输出在标签后带进程号（`lab3_read[14177]`），时间为 `12月 15 22:57:22`（只到秒）；syslog 行首是带时区的 ISO 8601 时间戳（`2026-12-15T22:57:22.168898+08:00`），标签后是冒号（`lab3_read:`）且不带进程号，也没有 journal 的其他元字段。 |
 
 保存 `imgs/lab3_dual_pipeline.png`，在同一张截图中保留 `logger` 命令、journal 和 syslog 两处查询结果，结果必须包含本人学号姓名。
 
@@ -263,31 +265,32 @@ Sep  8 10:15:32 ubuntu lab3_read[2310]: student_id=20260001 name=张三 action=w
 
 | 4W1R 问题 | 本例怎样填写 |
 | :--- | :--- |
-| When 什么时候 |2026-09-17 09:05:54  |
-| Where 在哪里 | /var/log/syslog（主机：msy-VMware-Virtual-Platform） |
-| Who 谁 |lab3_read（记录标签），写入人：msy，学号2024010013  |
-| What 做了什么 | student_id=2024010013 name=msy action=write_test result=success |
-| Result 结果如何 | 日志成功写入syslog，可通过grep检索到该记录 |
+| When 什么时候 | 9 月 8 日 10:15:32；该显示未提供年份和时区 |
+| Where 在哪里 | 主机 `ubuntu` |
+| Who 谁 | 自己指定的标签 `lab3_read`（进程号 2310）写入；正文中标识的本人姓名为张三，学号 20260001 |
+| What 做了什么 | 向本机日志系统写入一条 `write_test` 测试消息 |
+| Result 结果如何 | 正文写明 `result=success`，这是自己写入的测试标记，需结合两处查询均能查到来印证 |
 
-**人话解释**：使用logger命令生成一条自定义测试日志，标签为lab3_read，成功写入系统syslog文件，可通过grep检索到这条记录。
+**人话解释**：9 月 8 日 10:15:32，本人在 ubuntu 主机上用 `logger` 写入一条学号为 20260001 的测试消息，正文标记结果为 success。
+
 **本题填写：**
 
 ```text
-获取命令：sudo grep -F "student_id=2024010013" /var/log/syslog | tail -n 5
-日志原文：Sep 17 09:05:54 msy-VMware-Virtual-Platform lab3_read[4258]: student_id=2024010013 name=msy action=write_test result=success
+获取命令：sudo grep -F "student_id=2023005248" /var/log/syslog | tail -n 5
+日志原文：2026-12-15T22:57:22.168898+08:00 msy-VMware-Virtual-Platform lab3_read: student_id=2023005248 name=马思雯 action=write_test result=success
 ```
 
 | 4W1R | 根据本人原始日志填写 |
 | :--- | :--- |
-| When 什么时候 |2026-09-17 09:05:54 |
-| Where 在哪里 |msy-VMware-Virtual-Platform（Ubuntu虚拟机） |
-| Who 谁 |lab3_read	 |
-| What 做了什么 |student_id=2024010013 name=msy action=write_test result=success	 |
-| Result 结果如何 |日志成功写入syslog，可通过grep检索到该记录	 |
+| When 什么时候 | 2026-12-15 22:57:22.168898 +08:00；该行时间戳自带年份和时区。 |
+| Where 在哪里 | 主机 `msy-VMware-Virtual-Platform`；日志取自借用 Ubuntu 虚拟机的 `/var/log/syslog`。 |
+| Who 谁 | 自己指定的标签 `lab3_read` 写入；正文中标识的本人学号为 2023005248、姓名为马思雯。 |
+| What 做了什么 | 用 `logger -p user.notice -t lab3_read` 向本机日志系统写入一条 `action=write_test` 测试消息。 |
+| Result 结果如何 | 正文写明 `result=success`，这是自己写入的测试标记；同一条消息在 journal 与 `/var/log/syslog` 两处都能查到。 |
 
 **用一两句话解释这个事件：**
 
-> 填写：使用logger命令生成一条自定义测试日志，标签为lab3_read，成功写入系统syslog文件，可通过grep检索到这条记录。
+> 填写：2026 年 12 月 15 日 22:57:22，在 `msy-VMware-Virtual-Platform` 上以标签 `lab3_read` 写入了一条标识为学号 2023005248、姓名马思雯的测试消息（`action=write_test`、`result=success`），随后在 journal 和 `/var/log/syslog` 中都查到了同一条记录。
 
 ### 4.2 一条 SSH 认证记录：`/var/log/auth.log`
 
@@ -304,23 +307,21 @@ sudo grep -E "Accepted|Failed password|sudo" /var/log/auth.log | tail -n 30
 **本题填写：**
 
 ```text
-获取命令：journalctl -u sshd | grep -E "Accepted|Failed password"
-日志原文：2026-09-17T13:09:39.792653+08:00 msy-VMware-Virtual-Platform sshd[5537]: Accepted password for msy from 192.168.136.1 port 54723 ssh2
+获取命令：sudo grep -E "Accepted|Failed password" /var/log/auth.log | tail -n 20
+日志原文：2026-12-15T22:57:16.081112+08:00 msy-VMware-Virtual-Platform sshd[14087]: Failed password for msy from 192.168.240.1 port 58959 ssh2
 ```
 
 | 4W1R | 根据本人原始日志填写 |
 | :--- | :--- |
-| When 什么时候 |2026-09-17 13:09:39 |
-| Where 在哪里 | journalctl（主机msy-VMware-Virtual-Platform）|
-| Who 谁 |sshd（记录程序），尝试登录账号：msy
- |
-| What 做了什么 |来自192.168.136.1的客户端使用账号msy发起SSH登录认证 |
-| Result 结果如何 |密码校验通过，SSH登录认证成功 |
+| When 什么时候 | 2026-12-15 22:57:16.081112 +08:00；该行时间戳自带年份和时区。 |
+| Where 在哪里 | 主机 `msy-VMware-Virtual-Platform`；日志取自 `/var/log/auth.log`，`journalctl -u ssh` 中也有对应记录。 |
+| Who 谁 | 记录程序为 `sshd`（进程号 14087）；尝试登录的账号为 `msy`，连接来源地址为 192.168.240.1。 |
+| What 做了什么 | 来自 192.168.240.1 的连接尝试用密码登录 SSH。 |
+| Result 结果如何 | 这次密码认证失败，依据是 `Failed password`。 |
 
 **用一两句话解释这个事件：**
 
-> 填写：客户端IP 192.168.136.1发起SSH连接，使用msy账号登录，输入密码正确，SSH认证成功。
-4.3 一条软件包状态记录：/var/log/dpkg.log
+> 填写：2026 年 12 月 15 日 22:57:16，来自 192.168.240.1 的连接尝试使用 `msy` 账号通过密码登录 `msy-VMware-Virtual-Platform`，`sshd` 记录这次密码认证失败；仅凭这一行不能确定实际操作者的身份。
 
 ### 4.3 一条软件包状态记录：`/var/log/dpkg.log`
 
@@ -372,24 +373,22 @@ sudo journalctl -k -b -n 30 --no-pager
 **本题填写：**
 
 ```text
-实际日志来源（使用替代来源时说明原因）：
-获取命令：grep "htop" /var/log/dpkg.log | tail -n10
-日志原文：2026-09-17 13:05:34 status unpacked htop:amd64 3.5.3-1
+实际日志来源（使用替代来源时说明原因）：/var/log/dpkg.log（按要求安装 htop 产生，未使用替代来源）
+获取命令：grep "htop" /var/log/dpkg.log | tail -n 10
+日志原文：2026-12-15 23:02:08 status installed htop:amd64 3.3.0-4build1
 ```
 
 | 4W1R | 根据本人原始日志填写 |
 | :--- | :--- |
-| When 什么时候 | 2026-09-17 13:05:34|
-| Where 在哪里 |/var/log/dpkg.log（主机msy-VMware-Virtual-Platform）
- |
-| Who 谁 | dpkg（记录工具）|
-| What 做了什么 | 记录htop软件包状态 |
-| Result 结果如何 |状态为unpacked，htop软件包已完成解压
- |
+| When 什么时候 | 2026-12-15 23:02:08；该日志未提供时区。 |
+| Where 在哪里 | 该日志未提供主机名；可另注“从本人使用的 Ubuntu 虚拟机的 `/var/log/dpkg.log` 取得”。 |
+| Who 谁 | 记录工具为 `dpkg`；该日志未提供执行操作的用户账号。 |
+| What 做了什么 | 记录 `htop` 软件包的状态。 |
+| Result 结果如何 | 状态为 `installed`，即已安装；仅凭这一行不能判断此前执行的是首次安装还是升级。 |
 
 **用一两句话解释这个事件：**
 
-> 填写：软件包管理工具dpkg记录htop软件包状态，htop包已经解压，等待后续配置。
+> 填写：2026 年 12 月 15 日 23:02:08，软件包管理工具 `dpkg` 记录了 `htop:amd64 3.3.0-4build1` 的状态为 `installed`（已安装）；这一行没有说明是哪位用户执行的操作。
 
 ---
 
@@ -399,12 +398,11 @@ sudo journalctl -k -b -n 30 --no-pager
 
 1. systemd-journald 与 rsyslog 各负责什么？结合 3.2 节的结果，解释它们为什么可以同时保留同一条日志。
 
-   > 填写：systemd-journald 是systemd的日志服务，收集系统所有日志，存为二进制日志；rsyslog是传统syslog服务，接收日志并写入文本文件（如/var/log/syslog）。日志产生后会同时发给两者，因此同一条日志会被两套系统分别保存。
+   > 填写：`systemd-journald` 负责收集内核、系统服务和程序的消息并写入二进制 journal，供 `journalctl` 查询；`rsyslog` 接收 syslog 消息，按类别和级别分流写入 `/var/log/syslog`、`auth.log` 等文本文件。3.2 节中用 `logger` 写入的一条消息同时能从 journal（`journalctl -t lab3_read`）和 `/var/log/syslog` 查到，说明同一条消息产生后既被 journald 收集，也经由 syslog 消息交给 rsyslog 落盘，两套体系各自保留了一份格式和附带字段不同的记录。
 
 2. SSH 提示 `Failed password` 能证明什么，不能证明什么？请结合本次记录回答。
 
-   > 填写：Failed password可以证明来自192.168.136.1的客户端尝试使用student账号进行SSH登录，密码校验失败。但不能证明操作人真实身份，也无法确认客户端主机上是谁发起的这次登录尝试。
-
+   > 填写：本次 `Failed password for msy from 192.168.240.1` 能证明 2026-12-15 22:57:16 有一次来自 192.168.240.1 的 SSH 连接尝试用 `msy` 账号进行密码认证且认证失败；它不能证明实际操作者的真实身份（来源 IP 只说明连接来源），也不能说明输入的密码是什么、失败的具体原因，更不能单凭这一行判断是否发生了入侵。
 
 ---
 
