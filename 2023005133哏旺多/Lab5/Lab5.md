@@ -153,7 +153,7 @@ dpkg-query -W grafana loki alloy nginx
 >
 > Grafana、Loki、Alloy 的版本分别是什么？nginx 是否已经安装？
 >
-> 答：
+> 答：`dpkg-query -W grafana loki alloy nginx` 的实际输出为 `alloy 1.22.1-1`、`grafana 13.4.0`、`loki 3.7.11`、`nginx 1.24.0-2ubuntu7.23`。三个软件均由 install.sh 的 packages 阶段安装完成，nginx 也已安装。
 
 下载失败时，先阅读安装命令的报错，再按提示检查网络、软件源或磁盘空间。处理后可以重新执行 `packages`。**安装成功后再继续下一步**，后面三个配置步骤不会重复下载软件。
 
@@ -183,7 +183,11 @@ sudo grep 'student_id=你的学号' /var/log/syslog | tail -n 1
 
 > **记录**：rsyslog 是否为 `active`？`/var/log/syslog` 中是否出现了本人的测试日志？
 >
-> 答：
+> 答：① `systemctl is-active rsyslog` 输出 `active`，rsyslog 正在运行。② 是。用 `sudo grep 'student_id=2023005133' /var/log/syslog | tail -n 1` 查到本人测试日志，原文为：
+>
+> `2026-12-15T23:41:38.776942+08:00 faye-VMware-Virtual-Platform lab3_read: student_id=2023005133 name=哏旺多 action=write_test result=success`
+>
+> 其中包含本人姓名哏旺多、`action=write_test` 和 `result=success`，说明 `logger -p user.notice -t lab3_read` 写入的消息已由 rsyslog 落到 `/var/log/syslog`。
 
 保存 `imgs/lab5_prepare.png`，保留本地测试日志的查询命令、本人日志和 2.3 节的软件版本输出。
 
@@ -248,11 +252,11 @@ sudo journalctl -u loki -n 50 --no-pager
 >
 > ① 服务状态、`/ready` 返回结果和数据目录分别是什么？
 >
-> 答：
+> 答：`systemctl is-active loki` 输出 `active`；`curl http://127.0.0.1:3100/ready` 返回 `ready`（刚启动的十几秒内曾提示 `not ready: waiting for 15s after being ready`，稍后即恢复为 `ready`）。数据目录由 `/etc/loki/config.yml` 的 `path_prefix: /var/lib/loki` 指定，其下 `chunks_directory: /var/lib/loki/chunks`、`rules_directory: /var/lib/loki/rules`；监听端口 `http_listen_port: 3100`，`instance_addr: 127.0.0.1`。
 >
 > ② 若启动失败，报错是什么，怎样处理？未遇到则填写“未遇到”。
 >
-> 答：
+> 答：未遇到启动失败。`sudo journalctl -u loki -n 50 --no-pager` 显示 12 月 16 日 00:11 前后 ingester-querier、module-rule-evaluator 等模块依次正常启动，`msg="not loading tokens from file, tokens file path is empty"` 属于正常提示；服务状态为 `active`，无需额外处理。
 
 保存 `imgs/lab5_loki.png`，保留状态检查与 `/ready` 的命令和结果。
 
@@ -342,11 +346,11 @@ loki.write "local" {
 >
 > ① Alloy 能否正常读取上面的两个文件？
 >
-> 答：
+> 答：能。`sudo -u alloy head -n 1 /var/log/syslog` 显示一行 rsyslogd 日志（`2026-12-15T15:28:55.541434+08:00 faye-VMware-Virtual-Platform rsyslogd: ...`）；`sudo -u alloy head -n 1 /var/log/auth.log` 也成功显示一行（含 `pam_unix(gdm-launch-environment:session): session opened for user gdm`），两次都没有 `Permission denied`。原因是 install.sh 已把运行服务的 alloy 用户加入 `adm` 组并重启了服务。
 >
 > ② 哪个配置项决定“读哪个文件”？哪个决定“发到哪里”？`forward_to` 把读到的日志交给了谁？
 >
-> 答：
+> 答：`__path__` 决定读取哪个文件（`/var/log/syslog`、`/var/log/auth.log`、`/var/log/nginx/access.log`、`/var/log/nginx/error.log` 四条 targets 分别对应 `job` 为 syslog、auth、nginx_access、nginx_error）；`endpoint` 里的 `url = "http://127.0.0.1:3100/loki/api/v1/push"` 决定发到哪里，即 Loki 的日志接收地址。`forward_to = [loki.write.local.receiver]` 把 `loki.source.file "linux_logs"` 读到的日志交给 `loki.write "local"` 组件的 receiver，由它按上面的 url 推送出去。
 
 ### 4.3 写入新日志，用 API 查到同一条记录
 
@@ -399,11 +403,15 @@ curl -sS -G http://127.0.0.1:3100/loki/api/v1/query_range \
 >
 > ① 返回了哪些 `job`？API 返回的本人新日志原文是什么？
 >
-> 答：
+> 答：`curl -sS http://127.0.0.1:3100/loki/api/v1/label/job/values` 返回 `{"status":"success","data":["auth","nginx_error","syslog"]}`，实际 job 列表为 auth、nginx_error、syslog。用 `query={job="syslog"} |= "student_id=2023005133" |= "lab3_read" |= "action=write_test"` 配合 `since=1h`、`limit=20` 查询，返回 `status` 为 `success`，`data.resultType` 为 `streams`，本人日志原文为：
+>
+> `2026-12-16T08:57:44.257274+08:00 faye-VMware-Virtual-Platform lab3_read: student_id=2023005133 name=哏旺多 action=write_test result=success`
+>
+> 其 `stream` 标签为 `filename="/var/log/syslog"`、`host="faye-VMware-Virtual-Platform"`、`job="syslog"`、`service_name="syslog"`；本地 `sudo grep 'student_id=2023005133' /var/log/syslog | tail -n 1` 查到 `2026-12-16T08:47:57.272676+08:00` 的同格式写入，说明新写入的日志确实被送到了 Loki。
 >
 > ② 如果只看到 `success`，而 `data.result` 为空，你会先检查什么？
 >
-> 答：
+> 答：`status` 为 `success` 只表示查询本身执行成功，`data.result` 为空说明没有匹配到日志。我先查 Alloy 这一侧：`systemctl is-active alloy` 是否 active、`sudo -u alloy head -n 1 /var/log/syslog` 有无读取权限、`sudo journalctl -u alloy -n 50 --no-pager` 有无发送失败报错，以及 `/etc/alloy/config.alloy` 里 `__path__`、`forward_to`、`url` 是否正确；再确认本地 `/var/log/syslog` 中确有刚写入的本人日志、学号拼写与查询一致，最后把时间范围放宽（把 `since=1h` 调大）并核对时间范围设置。
 
 保存 `imgs/lab5_alloy.png`，保留文件读取权限验证、`job` 查询和包含本人日志的 API 结果；可以合理拼图。
 
@@ -453,7 +461,7 @@ hostname -I
 
 > **记录**：浏览器实际访问地址是什么？为什么浏览器用虚拟机 IP，而数据源配置里可以用 `127.0.0.1`？
 >
-> 答：
+> 答：`hostname -I` 得到 `192.168.34.128`，所以在 Windows 浏览器访问 `http://192.168.34.128:3000`。Windows 上的 `127.0.0.1` 指向 Windows 自己，必须用虚拟机 IP 才能找到虚拟机里的 Grafana；而 `/etc/grafana/provisioning/datasources/loki.yml` 中的 `url: http://127.0.0.1:3100` 是 Grafana 访问 Loki 的地址，两者都在这台 Ubuntu 虚拟机内，可直接用本机回环地址。数据源名为 Loki、type 为 loki、isDefault 为 true，`systemctl is-active grafana-server` 输出 `active`，Save & test 显示连接成功。
 
 保存 `imgs/lab5_datasource.png`，保留 Loki 数据源名称、连接地址和测试成功的结果。
 
@@ -495,11 +503,11 @@ hostname -I
 >
 > ① 网页查到的完整日志原文是什么？与 API 返回的记录是否一致？
 >
-> 答：
+> 答：在 Explore 选 Loki 数据源、Code 模式、时间范围 Last 1 hour，输入 `{job="syslog"} |= "student_id=2023005133" |= "lab3_read" |= "action=write_test"`，页面显示 18 Lines displayed，本人日志正文为 `faye-VMware-Virtual-Platform lab3_read: student_id=2023005133 name=哏旺多 action=write_test result=success`，集中在 2026-12-16 08:15 前后，与 4.3 节 Loki API 返回的 `data.result` 中学号、姓名、`lab3_read`、`action=write_test` 一致。
 >
 > ② 这条日志的 `job`、`host`、`filename` 分别是什么？
 >
-> 答：
+> 答：`job` 为 `syslog`，`host` 为 `faye-VMware-Virtual-Platform`，`filename` 为 `/var/log/syslog`；此外还有 `service_name=syslog`、`detected_level=unknown` 等字段。展开日志后的标签与 API 返回的 `stream` 完全对应。
 
 保存 `imgs/lab5_explore.png`，保留数据源、时间范围、查询语句、本人日志正文和展开后的标签。
 
@@ -521,7 +529,7 @@ hostname -I
 
 > **记录**：这条查询查到了什么？其中 `job="syslog"` 和 `|= "result=success"` 各起什么作用？
 >
-> 答：
+> 答：`{job="syslog"} |= "student_id=2023005133" |= "lab3_read" |= "result=success"` 查到本人结果为 success 的测试日志，即含 `result=success` 的那几条 `lab3_read` 记录，条数与按 `action=write_test` 查询时相近。其中 `job="syslog"` 是标签选择器，决定只从 syslog 这个日志流取数据（该值来自 Alloy 采集配置里的 `job` 标签）；`|= "result=success"` 是正文行过滤器，只保留正文中包含这段文本的记录。多个 `|=` 要同时满足，每加一个条件就进一步缩小结果范围。
 
 ### 6.2 查找一次 sudo 操作的日志
 
@@ -553,9 +561,9 @@ sudo true
 
 | 查询目的 | 实际 LogQL | 查到的结果摘要 |
 | :--- | :--- | :--- |
-| 在 syslog 中查本人测试日志 | | |
-| 筛选本人结果为 success 的测试日志 | | |
-| 查询 sudo 认证活动 | | |
+| 在 syslog 中查本人测试日志 | `{job="syslog"} \|= "student_id=2023005133" \|= "lab3_read" \|= "action=write_test"` | `status` 为 `success`，`data.resultType` 为 streams，查到多条本人测试日志，正文含 `student_id=2023005133 name=哏旺多 action=write_test result=success`，`filename=/var/log/syslog`、`host=faye-VMware-Virtual-Platform`，与本地 syslog 新写入的记录对应 |
+| 筛选本人结果为 success 的测试日志 | `{job="syslog"} \|= "student_id=2023005133" \|= "lab3_read" \|= "result=success"` | 查到 `result=success` 的本人测试日志，内容与上一条相近，说明改动正文过滤条件即可按结果筛选，`job` 仍为 syslog |
+| 查询 sudo 认证活动 | `{job="auth"} \|= "sudo"` | 在 auth 来源中查到含 `sudo` 的认证活动记录，来自 `/var/log/auth.log`，对应先执行 `sudo -k` 清除密码缓存、再执行 `sudo true` 留下的 sudo 操作记录 |
 
 完成这三条查询后，你就检查了日志从写入文件、发送到 Loki，再到网页显示的整个过程，也比较了不同来源的记录。
 
@@ -581,15 +589,15 @@ Lab6 会继续使用这些成果：
 
 1. 本地文件里有自己的日志，但用 Loki API 查不到，你会先检查哪两处？如果 API 能查到，而网页查不到，又该检查什么？
 
-   > 填写：
+   > 填写：本地有日志而 Loki API 查不到，先查两处：一是 Alloy 是否正常（`systemctl is-active alloy`、`sudo -u alloy head -n 1 /var/log/syslog` 的读取权限、`journalctl -u alloy` 的发送报错、`config.alloy` 中 `__path__` 与 `forward_to`），二是 Loki 是否就绪（`/ready` 返回 ready、数据目录权限）以及查询的时间范围和学号拼写。若 API 能查到而网页查不到，则检查 Grafana 数据源 url 是否为 `http://127.0.0.1:3100`、Explore 是否选了 Loki 数据源、时间范围（Last 1 hour）是否覆盖写入时间、以及网页里的 LogQL 是否与 API 的 query 一致。
 
 2. 用自己的话说明，一条日志怎样经过“logger → 文件 → Alloy → Loki → Grafana”。rsyslog 和 Alloy 分别做什么？日志内容由 Grafana 保存吗？
 
-   > 填写：
+   > 填写：`logger` 写入的消息由 rsyslog 按 `/etc/rsyslog.d/50-default.conf` 的默认规则落到 `/var/log/syslog` 等本地文件；Alloy 的 `loki.source.file` 按 `__path__` 读取这些文件、打上 job 和 host 标签，再由 `forward_to` 交给 `loki.write` 推送到 Loki 的 `/loki/api/v1/push`；Loki 保存日志内容并建立索引，Grafana 通过 Loki 数据源发送 LogQL 查询并把结果展示在 Explore。所以 rsyslog 负责把日志写成本地文件，Alloy 负责读取并发送，日志内容保存在 Loki（和本地文件）里，不由 Grafana 保存，Grafana 只是查询和展示的前端。
 
 3. `job`、完整 URI（请求地址）、HTTP 状态码，哪些通常只有少量不同值，哪些可能有很多？为什么不适合把日志里的所有内容都作为标签保存？
 
-   > 填写：
+   > 填写：`job` 和 HTTP 状态码通常只有少量不同值，适合作为标签；完整 URI（请求地址）随参数变化可能有大量不同值。若把日志里的所有内容都做成标签，标签组合即日志流的数量会急剧膨胀，Loki 需要为每个流维护索引和数据块，存储和查询开销都会显著增加，因此高基数的字段应留在日志正文中，用 `|=` 这类正文过滤条件去匹配，而不是当作标签保存。
 
 ---
 
