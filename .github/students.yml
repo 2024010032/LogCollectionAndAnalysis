@@ -2,10 +2,6 @@ version: 1
 
 # 账号映射来自上学期 Cryptography 仓库的学生目录与 PR 作者。
 students:
-  "2023010120":
-    name: 何燃
-    github: DURANDAL019
-    active: true
   "2024010001":
     name: 赵宇轩
     github: zyx-1-Orla
