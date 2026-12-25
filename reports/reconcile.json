@@ -1,0 +1,2920 @@
+{
+  "anomalies": [],
+  "checked": 0,
+  "finalized": 0,
+  "generated_at": "2026-12-25T00:18:52.596450+00:00",
+  "missing_receipts": [
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2023005103"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2023005133"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2023005245"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2023005248"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010001"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010002"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010003"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010004"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010005"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010007"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010008"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010010"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010011"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010012"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010013"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010014"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010015"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010016"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010017"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010018"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010019"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010020"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010021"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010022"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010023"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010024"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010025"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010026"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010027"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010028"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010029"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010030"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010031"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010033"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010034"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010035"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010036"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010038"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024010039"
+    },
+    {
+      "assignment_id": "Lab1",
+      "mode": "legacy",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab2",
+      "mode": "legacy",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab3",
+      "mode": "legacy",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab4",
+      "mode": "legacy",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab5",
+      "mode": "legacy",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab6",
+      "mode": "legacy",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab7",
+      "mode": "legacy",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab8",
+      "mode": "legacy",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Lab13",
+      "mode": "tiered",
+      "student_id": "2024141036"
+    },
+    {
+      "assignment_id": "Final",
+      "mode": "strict",
+      "student_id": "2024141036"
+    }
+  ],
+  "pending": [],
+  "revoked": 0
+}
